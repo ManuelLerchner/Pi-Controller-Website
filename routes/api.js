@@ -15,6 +15,7 @@ router.post("/relay", async (req, res) => {
   let [succ, msg] = await Sessions.checkIfTooManyRequests(ip);
 
   if (!succ) {
+    console.log(`Door request blocked: ${msg}`);
     res.status(400).send(msg);
     return;
   }

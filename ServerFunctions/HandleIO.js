@@ -43,6 +43,7 @@ class HandleIO {
       socket.on("relay authentification", async (data) => {
         let [success, msg] = await Session.checkIfTooManyRequests(this.getIp(socket));
         if (!success) {
+          console.log(`Door request blocked: ${msg}`);
           socket.emit("relay-event-response", `<span style='color:red'>${msg}</span>`);
           return;
         }
