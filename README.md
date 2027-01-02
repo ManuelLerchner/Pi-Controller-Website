@@ -94,7 +94,6 @@ MONGO_URI=mongodb://127.0.0.1:27017/pi-controller
 # Email (optional)
 CLIENT_ID=
 CLIENT_SECRET=
-EMAIL_REDIRECT_URI=
 REFRESH_TOKEN=
 EMAIL_USER=
 EMAIL_RECEIVERS=admin@example.com;second@example.com

@@ -1,9 +1,6 @@
 const nodemailer = require("nodemailer");
 const dotenv = require("dotenv");
 
-const { google } = require("googleapis");
-const OAuth2 = google.auth.OAuth2;
-
 //Config
 dotenv.config({ path: "./config/config.env" });
 
@@ -13,7 +10,6 @@ class EMailService {
     if (
       !process.env.CLIENT_ID ||
       !process.env.CLIENT_SECRET ||
-      !process.env.EMAIL_REDIRECT_URI ||
       !process.env.REFRESH_TOKEN ||
       !process.env.EMAIL_USER ||
       !process.env.EMAIL_RECEIVERS
@@ -23,18 +19,6 @@ class EMailService {
       return;
     }
 
-    const myOAuth2Client = new OAuth2(
-      process.env.CLIENT_ID,
-      process.env.CLIENT_SECRET,
-      process.env.EMAIL_REDIRECT_URI
-    );
-
-    myOAuth2Client.setCredentials({
-      refresh_token: process.env.REFRESH_TOKEN,
-    });
-
-    const myAccessToken = myOAuth2Client.getAccessToken();
-
     this.transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
@@ -43,7 +27,6 @@ class EMailService {
         clientId: process.env.CLIENT_ID,
         clientSecret: process.env.CLIENT_SECRET,
         refreshToken: process.env.REFRESH_TOKEN,
-        accessToken: myAccessToken,
       },
     });
   }
