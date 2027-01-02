@@ -46,8 +46,6 @@ class EMailService {
         accessToken: myAccessToken,
       },
     });
-
-    this.sendMail("Website ready!", "The Website just launched, and is now ready to use!");
   }
 
   getInstance() {
